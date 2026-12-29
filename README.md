@@ -4,7 +4,7 @@
 
 **An installable operating layer that makes Cursor project-aware.**
 
-<img src="demo/hero.svg" alt="Two side-by-side transcripts of the same feature request. Without Cursor OS, the model guesses at the project's router, data-access, and dependency conventions and claims completion without running checks. With Cursor OS, it reads the engineering contract first and reports verified command output." width="100%">
+<img src="https://raw.githubusercontent.com/KingEmma7/cursor-os/main/demo/hero.svg" alt="Two side-by-side transcripts of the same feature request. Without Cursor OS, the model guesses at the project's router, data-access, and dependency conventions and claims completion without running checks. With Cursor OS, it reads the engineering contract first and reports verified command output." width="100%">
 
 [Interactive demo](https://kingemma7.github.io/cursor-os/) · [Quick start](#quick-start) · [How it works](#how-cursor-os-works) · [CLI reference](#cli-reference)
 
@@ -21,9 +21,9 @@
 
 ## Quick start
 
-Use Node.js 20 or newer. The [published npm package](https://www.npmjs.com/package/cursor-os)
-supports `init` and `doctor`. For project detection and managed updates, see
-[Preview from a checkout](#preview-from-a-checkout).
+Use Node.js 20 or newer. The quick start works with the
+[npm package](https://www.npmjs.com/package/cursor-os). Run `npx cursor-os --help`
+to see whether your version also supports [detection and managed updates](#detection-and-managed-updates).
 
 ### 1. Preview and install
 
@@ -60,10 +60,9 @@ npx cursor-os doctor
 `doctor` checks for expected files and remaining placeholders. It cannot verify
 that a documented command works. Run the project's own checks as well.
 
-The npm release expects both optional rule files. If localization prunes
-`frontend.mdc` or `debugging.mdc`, this version reports a missing file and
-exits with code 1. Review the paths before restoring anything. The checkout
-recognizes deliberately pruned optional rules.
+Older versions report missing `frontend.mdc` or `debugging.mdc` files as
+errors even when localization intentionally removed them. Versions with
+managed updates recognize these rules as optional.
 
 ### 4. Use the workflow prompts
 
@@ -133,9 +132,9 @@ An unlocalized install provides very little. It is not an optional step.
 ## Designed for existing projects
 
 Run `npx cursor-os init --dry-run` in an existing project to see what would
-change. The published installer adds missing files, preserves existing template
-files and refreshes its own version marker. The [checkout preview](#preview-from-a-checkout)
-also supports updating previously installed files when it can verify ownership.
+change. The installer adds missing files, preserves existing template files
+and refreshes its own version marker. [Managed updates](#detection-and-managed-updates)
+can also refresh files when the installer can verify ownership.
 
 ## How to know it is working
 
@@ -206,16 +205,23 @@ See the [prompts guide](template/prompts/README.md) (installs as `prompts/README
 
 Custom instruction sets or system-prompt files (sometimes called "behavioral guideline packs") tell Cursor how to behave generically. Cursor OS does something different: it tells Cursor about *this* project specifically. The two are complementary. Cursor OS files live in the repo, travel with the code, and get updated as the project evolves.
 
-## Preview from a checkout
+## Detection and managed updates
 
-The following commands use the source on `main`. Clone Cursor OS separately
-from the project you want to inspect. Run the commands below from that
-project's root.
+If `npx cursor-os --help` lists `detect` and `--update`, use that CLI.
+From your project's root, inspect the project and preview any changes.
+
+```bash
+npx cursor-os detect --format json
+npx cursor-os init --update --dry-run
+```
+
+If your version lacks those options, you can try them from a separate
+checkout. Run these commands from the project you want to inspect.
 
 ```bash
 git clone https://github.com/KingEmma7/cursor-os.git ~/cursor-os
 node ~/cursor-os/scripts/init.mjs detect --format json
-node ~/cursor-os/scripts/init.mjs init --dry-run
+node ~/cursor-os/scripts/init.mjs init --update --dry-run
 ```
 
 Detection reads root manifests and configuration files. It reports its
@@ -223,20 +229,18 @@ evidence and warnings without writing to the project. See
 [why detection stays read-only](https://github.com/KingEmma7/cursor-os/blob/main/docs/decision-log.md#L5-L24)
 for the alternatives and tradeoffs.
 
-### Managed updates in the preview
+### What an update can change
 
-```bash
-node ~/cursor-os/scripts/init.mjs init
-node ~/cursor-os/scripts/init.mjs doctor
-node ~/cursor-os/scripts/init.mjs init --update --dry-run
-```
-
-Review the plan before running `init --update` without `--dry-run`. The
+Review the plan before rerunning the same command without `--dry-run`. The
 installer records a digest for each template file it writes in
 `.cursor/.cursor-os-manifest.json`. Only files whose contents still match
 that record can be refreshed. A pre-existing `AGENTS.md` stays unmanaged,
 even if identical to the template. Files installed before the manifest was
 introduced also stay unmanaged. Review those changes manually.
+
+An update can remove an unchanged managed file if the new template no
+longer includes it. The preview lists those files under `Would remove`.
+Locally edited files stay in place.
 
 The [upgrade tests](scripts/upgrade-smoke-test.mjs) exercise pre-existing
 files, custom edits, intentionally pruned rules and damaged manifests.
@@ -246,8 +250,8 @@ the package before publishing.
 
 ## CLI reference
 
-Run `npx cursor-os --help` for the published commands. The checkout supports
-the following options.
+Run `npx cursor-os --help` for your installed version. This reference
+includes detection and managed updates.
 
 ```
 node ~/cursor-os/scripts/init.mjs <command> [target] [options]
@@ -278,7 +282,7 @@ non-fatal warnings for malformed manifests or competing lockfiles.
 
 ## Programmatic API
 
-The npm release exports `install` and `doctor`. Both accept a target directory.
+The package exports `install` and `doctor`. Both accept a target directory.
 
 ```js
 import { doctor, install } from "cursor-os";
@@ -288,8 +292,8 @@ const plan = install({ target, dryRun: true });
 const health = doctor({ target });
 ```
 
-The checkout also exports the read-only `detect({ target })` function from
-`scripts/init.mjs`.
+Versions with the `detect` command also export the read-only
+`detect({ target })` function from `cursor-os`.
 
 ## What gets installed
 
@@ -335,13 +339,13 @@ prompts/
 
 - `v0.1` — installable operating layer: contract, rules, skills, verifier, docs, prompts, installer, doctor command. ✅
 - `v0.2` — npm publishing (`npx cursor-os init`), safer CLI defaults, post-install health check, version-drift detection. ✅
-- `v0.3` — read-only project detection, deterministic JSON, and localization preset signals for Next.js, Supabase, and Vercel. 🚧 Unreleased
+- `v0.3` — read-only project detection, deterministic JSON, managed updates and localization preset signals. Check [npm](https://www.npmjs.com/package/cursor-os) for availability.
 - Next — opt-in interactive localization using the detected profile, with explicit review before edits.
 
 ## The demo
 
 The comparison at the top of this README is an animated SVG, so it plays on GitHub with
-nothing to install. An interactive version lives in [`demo/`](demo/) and is published at
+nothing to install. An interactive version lives in [`demo/`](https://github.com/KingEmma7/cursor-os/tree/main/demo) and is published at
 <https://kingemma7.github.io/cursor-os/>. It adds playback controls, a scrubber, speed
 selection, and a chrome-free mode for screen recording.
 

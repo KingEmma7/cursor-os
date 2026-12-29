@@ -25,11 +25,13 @@ jobs:
 
       - name: E2E — install from tarball and run the bin
         run: |
-          npm pack
+          archive="$(npm pack --silent)"
           mkdir -p /tmp/e2e/proj
           cd /tmp/e2e
           npm init -y > /dev/null
-          npm install "$GITHUB_WORKSPACE"/cursor-os-*.tgz
+          npm install --ignore-scripts --no-audit --no-fund "$GITHUB_WORKSPACE/$archive"
+          # Verify the packaged test entry points from the installed archive.
+          npm --prefix ./node_modules/cursor-os test
           ./node_modules/.bin/cursor-os init --target ./proj
           ./node_modules/.bin/cursor-os doctor --target ./proj
           ./node_modules/.bin/cursor-os detect --target ./proj --format json | grep -q '"schemaVersion": 1'

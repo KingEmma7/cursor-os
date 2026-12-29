@@ -6,11 +6,11 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### 0.3.0 source preview (2026-08-07)
+### 0.3.0 changes since 0.2.0
 
-The published npm release is 0.2.0. The README separates its quick start
-from the checkout commands below. Localization can use a supplied detector
-report or inspect the repository directly when detection is unavailable.
+Check [npm](https://www.npmjs.com/package/cursor-os) for published versions.
+Localization can use a supplied detector report or inspect the repository
+directly when detection is unavailable.
 
 ### Added
 
@@ -38,6 +38,8 @@ report or inspect the repository directly when detection is unavailable.
 
 ### Fixed
 
+- The npm archive includes both test scripts used by `npm test`. CI exercises
+  them from a clean installation of that archive.
 - `doctor` no longer reports a broken install when localization prunes the opt-in rules
   (`frontend.mdc`, `debugging.mdc`), which `prompts/localize-cursor-os.md` instructs it
   to do. They are listed as `pruned` and no longer cause a non-zero exit.

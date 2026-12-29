@@ -20,6 +20,7 @@
     "template",
     "scripts/init.mjs",
     "scripts/detect.mjs",
+    "scripts/smoke-test.mjs",
     "scripts/upgrade-smoke-test.mjs",
     "examples",
     "README.md",
