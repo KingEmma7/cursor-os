@@ -6,7 +6,11 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [0.3.0] — 2026-08-07
+### 0.3.0 source preview (2026-08-07)
+
+The published npm release is 0.2.0. The README separates its quick start
+from the checkout commands below. Localization can use a supplied detector
+report or inspect the repository directly when detection is unavailable.
 
 ### Added
 
@@ -23,9 +27,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   invalid formats, stack presets, malformed manifests, and post-install signals.
 - `init --update`, which refreshes kit files that still match what a previous install
   wrote and leaves edited files alone. Backed by `.cursor/.cursor-os-manifest.json`,
-  an install manifest recording a SHA-256 per file. Installs predating 0.3.0 have no
-  manifest, so every differing file is treated as edited until the next `init` writes
-  one.
+  an install manifest recording a SHA-256 per managed file. Files from earlier
+  installs without a manifest remain unmanaged, even after a new `init`.
 - `install()` now classifies each file as `created`, `refreshed`, `skipped` (identical
   to the template), `stale` (unedited but behind the template), `customized` (edited
   and preserved), or `updated` (generated files).

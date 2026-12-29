@@ -44,6 +44,7 @@ Use this checklist before tagging a release or publishing Cursor OS to npm.
 - [ ] `npm test` passes.
 - [ ] `node -e "JSON.parse(require('fs').readFileSync('package.json','utf8'))"` succeeds.
 - [ ] No hardcoded version strings in `README.md` or `examples/` (the badge is dynamic; example outputs use `vX.Y.Z`). Versions appear only in `package.json` and `CHANGELOG.md`.
+- [ ] In a clean project, run every Cursor OS command from the README quick start against the published npm package. Keep checkout-only commands in the preview section until the package supports them.
 - [ ] Final old-branding search has no matches outside historical changelog context.
 - [ ] Final search has no numbered prompt references outside historical changelog context.
 
@@ -72,5 +73,6 @@ Only after all previous sections pass:
 - [ ] `npm view cursor-os version` shows the expected version.
 - [ ] `npx cursor-os --version` shows the expected version.
 - [ ] `npx cursor-os init --dry-run --target <tmp>` works in a clean directory.
+- [ ] Check the published CLI help and run the newly shipped commands before moving them from preview to the quick start. Update the roadmap and changelog to match the registry.
 - [ ] GitHub Release notes for the tag link to npm and include `npx cursor-os init`.
 - [ ] `main` has no undocumented post-tag changes that differ from what npm published (run `git log --oneline vX.Y.Z..main`; document any intentional drift under `[Unreleased]` in `CHANGELOG.md`).
