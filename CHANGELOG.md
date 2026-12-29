@@ -6,11 +6,12 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### 0.3.0 source preview (2026-08-07)
+## [0.3.0] — 2026-12-29
 
-The published npm release is 0.2.0. The README separates its quick start
-from the checkout commands below. Localization can use a supplied detector
-report or inspect the repository directly when detection is unavailable.
+Run `npx cursor-os detect --format json` for a read-only project report.
+Use `npx cursor-os init --update --dry-run` to preview changes before updating
+an existing installation. A project installed with 0.2.0 has no ownership
+manifest, so existing files stay unmanaged.
 
 ### Added
 
@@ -26,7 +27,9 @@ report or inspect the repository directly when detection is unavailable.
 - Smoke coverage for programmatic and CLI detection, JSON parsing, read-only behavior,
   invalid formats, stack presets, malformed manifests, and post-install signals.
 - `init --update`, which refreshes kit files that still match what a previous install
-  wrote and leaves edited files alone. Backed by `.cursor/.cursor-os-manifest.json`,
+  wrote and leaves edited files alone. It can also remove unchanged managed files
+  retired from the template. Review the dry run before applying the update.
+  Backed by `.cursor/.cursor-os-manifest.json`,
   an install manifest recording a SHA-256 per managed file. Files from earlier
   installs without a manifest remain unmanaged, even after a new `init`.
 - `install()` now classifies each file as `created`, `refreshed`, `skipped` (identical
@@ -38,6 +41,8 @@ report or inspect the repository directly when detection is unavailable.
 
 ### Fixed
 
+- The npm archive includes both test scripts used by `npm test`. CI exercises
+  them from a clean installation of that archive.
 - `doctor` no longer reports a broken install when localization prunes the opt-in rules
   (`frontend.mdc`, `debugging.mdc`), which `prompts/localize-cursor-os.md` instructs it
   to do. They are listed as `pruned` and no longer cause a non-zero exit.

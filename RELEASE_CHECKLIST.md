@@ -44,13 +44,14 @@ Use this checklist before tagging a release or publishing Cursor OS to npm.
 - [ ] `npm test` passes.
 - [ ] `node -e "JSON.parse(require('fs').readFileSync('package.json','utf8'))"` succeeds.
 - [ ] No hardcoded version strings in `README.md` or `examples/` (the badge is dynamic; example outputs use `vX.Y.Z`). Versions appear only in `package.json` and `CHANGELOG.md`.
-- [ ] In a clean project, run every Cursor OS command from the README quick start against the published npm package. Keep checkout-only commands in the preview section until the package supports them.
+- [ ] In a clean project, run every Cursor OS command from the README quick start against the published npm package. Check the CLI help before trying version-specific commands.
 - [ ] Final old-branding search has no matches outside historical changelog context.
 - [ ] Final search has no numbered prompt references outside historical changelog context.
 
 ## Packaging integrity
 
 - [ ] `npm pack`, install the tarball into a scratch project, and run the bin: `init`, `doctor`, `detect`, and bare invocation all behave. (CI runs this on every push.)
+- [ ] In that scratch project, run `npm --prefix ./node_modules/cursor-os test` to verify both test suites shipped. Record the archive name and integrity from `npm pack --json`.
 - [ ] `import('cursor-os')` resolves and exposes `install`, `doctor`, and `detect`.
 - [ ] `head -1 scripts/init.mjs` is exactly `#!/usr/bin/env node` (no CRLF, no BOM).
 - [ ] No stray `*.tgz` files tracked in git.
@@ -63,8 +64,8 @@ Only after all previous sections pass:
 - [ ] Confirm the intended version.
 - [ ] Update `CHANGELOG.md` with release date.
 - [ ] Create a git tag for the release.
-- [ ] Run `npm publish --dry-run`.
-- [ ] Run `npm publish` only when intentionally publishing.
+- [ ] Pack the final tagged commit, repeat the archive checks above, and run `npm publish --dry-run ./<archive>.tgz` on that file.
+- [ ] When authorized, publish that same tested archive with `npm publish ./<archive>.tgz`. Repack and retest if any input changes.
 - [ ] README install examples use the `npx cursor-os` form (done in the release commit, not after).
 - [ ] After publish, verify with `npm view cursor-os` and `npx cursor-os@latest init --dry-run --target <tmp>`.
 
@@ -73,6 +74,6 @@ Only after all previous sections pass:
 - [ ] `npm view cursor-os version` shows the expected version.
 - [ ] `npx cursor-os --version` shows the expected version.
 - [ ] `npx cursor-os init --dry-run --target <tmp>` works in a clean directory.
-- [ ] Check the published CLI help and run the newly shipped commands before moving them from preview to the quick start. Update the roadmap and changelog to match the registry.
+- [ ] Compare `npm view cursor-os@<version> dist.integrity` with the tested archive. Check the published CLI help and run the newly shipped commands before updating the quick start.
 - [ ] GitHub Release notes for the tag link to npm and include `npx cursor-os init`.
 - [ ] `main` has no undocumented post-tag changes that differ from what npm published (run `git log --oneline vX.Y.Z..main`; document any intentional drift under `[Unreleased]` in `CHANGELOG.md`).

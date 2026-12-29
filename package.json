@@ -1,7 +1,7 @@
 {
   "name": "cursor-os",
   "version": "0.3.0",
-  "description": "An installable operating layer that makes Cursor project-aware: a portable engineering contract, rules, memory docs, and prompts that adapt to any repository.",
+  "description": "Install project rules, memory and review prompts for Cursor. Detect project conventions and preview updates while preserving local edits.",
   "type": "module",
   "bin": {
     "cursor-os": "scripts/init.mjs"
@@ -20,6 +20,7 @@
     "template",
     "scripts/init.mjs",
     "scripts/detect.mjs",
+    "scripts/smoke-test.mjs",
     "scripts/upgrade-smoke-test.mjs",
     "examples",
     "README.md",
