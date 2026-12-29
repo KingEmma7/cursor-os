@@ -2,7 +2,7 @@
 
 # Cursor OS
 
-**An installable operating layer that makes Cursor project-aware.**
+**Give Cursor your project's conventions, commands and review workflows.**
 
 <img src="https://raw.githubusercontent.com/KingEmma7/cursor-os/main/demo/hero.svg" alt="Two side-by-side transcripts of the same feature request. Without Cursor OS, the model guesses at the project's router, data-access, and dependency conventions and claims completion without running checks. With Cursor OS, it reads the engineering contract first and reports verified command output." width="100%">
 
@@ -10,8 +10,8 @@
 
 [![CI](https://github.com/KingEmma7/cursor-os/actions/workflows/ci.yml/badge.svg)](https://github.com/KingEmma7/cursor-os/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/cursor-os)](https://www.npmjs.com/package/cursor-os)
-[![node](https://img.shields.io/node/v/cursor-os)](package.json)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![node](https://img.shields.io/node/v/cursor-os)](https://github.com/KingEmma7/cursor-os/blob/main/package.json)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/KingEmma7/cursor-os/blob/main/LICENSE)
 
 </div>
 
@@ -45,7 +45,7 @@ In Cursor, open an Agent chat and paste the contents of
 `prompts/localize-cursor-os.md`. With the Cursor CLI installed you can also run
 
 ```bash
-cursor-agent -p "$(cat prompts/localize-cursor-os.md)"
+agent -p "$(cat prompts/localize-cursor-os.md)"
 ```
 
 Review the diff. Check that the commands, conventions and architecture match
@@ -124,7 +124,7 @@ reads them but learns nothing specific about your project.
 Localization is what changes that. Cursor inspects the repository, replaces the
 placeholders with facts it can verify from your code and configuration, tunes or deletes
 the rules that do not fit, and creates `docs/architecture.md` where the project warrants
-it. [`examples/localization-example.md`](examples/localization-example.md) walks through a
+it. [`examples/localization-example.md`](https://github.com/KingEmma7/cursor-os/blob/main/examples/localization-example.md) walks through a
 concrete before and after.
 
 An unlocalized install provides very little. It is not an optional step.
@@ -193,7 +193,7 @@ prompts/plan-feature.md → prompts/implement-change.md
 prompts/verify-work.md → prompts/review-pr.md
 ```
 
-See the [prompts guide](template/prompts/README.md) (installs as `prompts/README.md`) for when to use each prompt.
+See the [prompts guide](https://github.com/KingEmma7/cursor-os/blob/main/template/prompts/README.md) (installs as `prompts/README.md`) for when to use each prompt.
 
 ## When not to use the full workflow
 
@@ -242,10 +242,10 @@ An update can remove an unchanged managed file if the new template no
 longer includes it. The preview lists those files under `Would remove`.
 Locally edited files stay in place.
 
-The [upgrade tests](scripts/upgrade-smoke-test.mjs) exercise pre-existing
+The [upgrade tests](https://github.com/KingEmma7/cursor-os/blob/main/scripts/upgrade-smoke-test.mjs) exercise pre-existing
 files, custom edits, intentionally pruned rules and damaged manifests.
 
-Maintainers can use the [release checklist](RELEASE_CHECKLIST.md) to verify
+Maintainers can use the [release checklist](https://github.com/KingEmma7/cursor-os/blob/main/RELEASE_CHECKLIST.md) to verify
 the package before publishing.
 
 ## CLI reference
@@ -254,7 +254,7 @@ Run `npx cursor-os --help` for your installed version. This reference
 includes detection and managed updates.
 
 ```
-node ~/cursor-os/scripts/init.mjs <command> [target] [options]
+npx cursor-os <command> [target] [options]
 
 Commands:
   init      Install Cursor OS into the target directory
@@ -339,7 +339,7 @@ prompts/
 
 - `v0.1` — installable operating layer: contract, rules, skills, verifier, docs, prompts, installer, doctor command. ✅
 - `v0.2` — npm publishing (`npx cursor-os init`), safer CLI defaults, post-install health check, version-drift detection. ✅
-- `v0.3` — read-only project detection, deterministic JSON, managed updates and localization preset signals. Check [npm](https://www.npmjs.com/package/cursor-os) for availability.
+- `v0.3` — read-only project detection, deterministic JSON, managed updates and localization preset signals. See the [changelog](https://github.com/KingEmma7/cursor-os/blob/main/CHANGELOG.md).
 - Next — opt-in interactive localization using the detected profile, with explicit review before edits.
 
 ## The demo
@@ -357,10 +357,10 @@ allows GitHub to render it inline. Edit it directly to change the scenario.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). The bar for adding a file is high: it should improve agent behavior in a concrete way without duplicating an existing layer.
+See [CONTRIBUTING.md](https://github.com/KingEmma7/cursor-os/blob/main/CONTRIBUTING.md). The bar for adding a file is high: it should improve agent behavior in a concrete way without duplicating an existing layer.
 
-For support and security reporting, see [SUPPORT.md](SUPPORT.md) and [SECURITY.md](SECURITY.md).
+For support and security reporting, see [SUPPORT.md](https://github.com/KingEmma7/cursor-os/blob/main/SUPPORT.md) and [SECURITY.md](https://github.com/KingEmma7/cursor-os/blob/main/SECURITY.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/KingEmma7/cursor-os/blob/main/LICENSE)
