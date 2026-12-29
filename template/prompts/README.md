@@ -16,7 +16,7 @@ These prompts are **not** loaded automatically by Cursor. Paste the relevant pro
 
 ## How to use a prompt
 
-1. For localization, optionally run `npx cursor-os detect --format json` first to expose evidence-backed stack signals.
+1. For localization, optionally attach the JSON report from a CLI that lists `detect` in its help. Without a report the agent can inspect the project directly.
 2. Open Cursor chat (Agent mode).
 3. Copy the contents of the prompt file.
 4. Paste into the chat and fill in the placeholder (e.g., `<describe the feature>`).

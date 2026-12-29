@@ -19,92 +19,53 @@
 
 > **Unofficial project.** Cursor OS is a community-maintained installable layer for Cursor. It is not affiliated with, endorsed by, or maintained by Cursor or Anysphere.
 
-> **Release status:** This README tracks `main` and may describe commands before they ship to npm. The npm badge above shows the published version; `npx cursor-os` runs that version. If a command shown here (such as `detect` or `init --update`) is unavailable, check the source checkout or wait for the next release. To preview the published installer's file changes, run `npx cursor-os init --dry-run`.
-
----
-
 ## Quick start
 
-Three commands and one paste.
+Use Node.js 20 or newer. The [published npm package](https://www.npmjs.com/package/cursor-os)
+supports `init` and `doctor`. For project detection and managed updates, see
+[Preview from a checkout](#preview-from-a-checkout).
 
-### 1. Install
+### 1. Preview and install
 
-Run this from the root of the repository you want Cursor to understand. It works on a new
-project or a mature codebase; the installer skips any file that already exists.
+Run these commands from the root of the project you want Cursor to understand.
+Review the proposed files before installing.
 
 ```bash
-cd /path/to/your-project
+npx cursor-os init --dry-run
 npx cursor-os init
 ```
 
-Nothing is installed globally and no dependencies are added to your project. To preview the
-file list without writing anything, add `--dry-run`.
+The installer skips existing project files and writes its version marker in
+`.cursor/`. It adds no runtime dependencies. An initial check reports any
+placeholders that still need project details.
 
-```
-Cursor OS v0.3.0
-Target: /path/to/your-project
+### 2. Localize the project
 
-Created 20 file(s):
-  + .cursor/agents/verifier.md
-  + .cursor/rules/core.mdc
-  ...
-  + AGENTS.md
-  + docs/repo-memory.md
-  + prompts/localize-cursor-os.md
-
-Post-install check:
-  All files installed. 14 placeholder(s) await localization.
-
-Next: open Cursor in your-project and run prompts/localize-cursor-os.md
-```
-
-### 2. Review what the installer detected
-
-Optional. This reads your root manifests and reports the stack it can evidence, without
-modifying anything.
-
-```bash
-npx cursor-os detect
-```
-
-The JSON form feeds the localization step in the next section.
-
-```bash
-npx cursor-os detect --format json
-```
-
-### 3. Localize it
-
-The installed files describe the shape of a project, not yours. Localization is what makes
-them specific, and it runs once.
-
-Open your repository in Cursor, start an Agent chat, and paste the contents of
-`prompts/localize-cursor-os.md`.
-
-```bash
-pbcopy < prompts/localize-cursor-os.md   # macOS
-```
-
-Cursor reads the codebase and fills in the real stack, commands, architecture, and
-conventions. It deletes the rules that do not apply, and leaves a `TODO` wherever the
-repository does not answer the question rather than guessing.
-
-With the Cursor CLI installed, this replaces the copy and paste:
+In Cursor, open an Agent chat and paste the contents of
+`prompts/localize-cursor-os.md`. With the Cursor CLI installed you can also run
 
 ```bash
 cursor-agent -p "$(cat prompts/localize-cursor-os.md)"
 ```
 
-### 4. Verify
+Review the diff. Check that the commands, conventions and architecture match
+your project. Keep a `TODO` where the repository provides no answer.
+
+### 3. Verify
 
 ```bash
 npx cursor-os doctor
 ```
 
-`Cursor OS appears installed and localized.` confirms the setup. From that point Cursor
-loads `AGENTS.md` and your project memory on every request.
+`doctor` checks for expected files and remaining placeholders. It cannot verify
+that a documented command works. Run the project's own checks as well.
 
-### 5. Use the workflow prompts
+The npm release expects both optional rule files. If localization prunes
+`frontend.mdc` or `debugging.mdc`, this version reports a missing file and
+exits with code 1. Review the paths before restoring anything. The checkout
+recognizes deliberately pruned optional rules.
+
+### 4. Use the workflow prompts
 
 These are not loaded automatically. Paste one into chat when you want that workflow.
 
@@ -116,20 +77,6 @@ These are not loaded automatically. Paste one into chat when you want that workf
 | `prompts/verify-work.md` | After a change is claimed complete |
 | `prompts/review-pr.md` | Before merging |
 | `prompts/update-repo-memory.md` | After a significant structural change |
-
-### Upgrading
-
-```bash
-npx cursor-os init --update --dry-run   # preview
-npx cursor-os init --update
-```
-
-`--update` refreshes only the files that still match what the previous install wrote.
-Anything you or localization edited is reported as customized and left in place.
-
-### Requirements
-
-Node.js 20 or newer. Cursor OS has no runtime dependencies.
 
 ---
 
@@ -146,7 +93,7 @@ So you re-explain your codebase in every session. The model guesses at your patt
 
 ## How Cursor OS works
 
-Cursor OS installs a lightweight set of files into your project that Cursor reads automatically:
+Cursor OS installs rules, project notes and on-demand prompts in your repository.
 
 ```
 AGENTS.md              # Engineering contract — auto-loaded by Cursor
@@ -170,17 +117,6 @@ prompts/
 
 The installer copies these files. The localization prompt fills them in for your project.
 
-Before localization, the read-only detector can extract evidence-backed stack signals
-from root manifests and configuration files:
-
-```bash
-npx cursor-os detect --format json
-```
-
-It reports languages, frameworks, services, tooling, package scripts, workspace shape,
-and applicable localization presets. It never edits the project, and its output is
-guidance—not a replacement for inspecting the actual code.
-
 ## Why localization is the step that matters
 
 Installing gives you the structure. The files still contain `TODO` placeholders, so Cursor
@@ -196,17 +132,10 @@ An unlocalized install provides very little. It is not an optional step.
 
 ## Designed for existing projects
 
-Cursor OS is designed to drop into any project at any stage — greenfield or mature codebase. The installer never overwrites existing files; it skips them and reports.
-
-### Upgrading an existing install
-
-`init` never overwrites a file you have edited. To make that a guarantee rather than a
-heuristic, each install records a SHA-256 per file in `.cursor/.cursor-os-manifest.json`.
-`init --update` refreshes a file only when its current contents still match what the
-previous install wrote. Anything you or localization changed is reported as customized and
-left in place for you to merge. Commit the manifest so the whole team upgrades identically.
-
-For new repos, create your project normally first, then run the installer from the project root. This repository's root is the Cursor OS source project, not the installed project layout.
+Run `npx cursor-os init --dry-run` in an existing project to see what would
+change. The published installer adds missing files, preserves existing template
+files and refreshes its own version marker. The [checkout preview](#preview-from-a-checkout)
+also supports updating previously installed files when it can verify ownership.
 
 ## How to know it is working
 
@@ -231,8 +160,7 @@ Target: /path/to/your-project
 
   ok       .cursor/agents/verifier.md
   ok       .cursor/rules/core.mdc
-  pruned   .cursor/rules/frontend.mdc
-        note: optional rule — absent because localization pruned it, or never installed
+  ok       .cursor/rules/frontend.mdc
   ok       .cursor/skills/implementation-loop/SKILL.md
   ok       AGENTS.md
         note: 4 TODO placeholder(s) remain — run prompts/localize-cursor-os.md
@@ -245,11 +173,8 @@ Target: /path/to/your-project
 
 Abbreviated; `doctor` lists every installed file. The `note:` lines flag unfilled TODO placeholders in `AGENTS.md` and `docs/repo-memory.md`, which localization resolves. Once it does, `doctor` reports "installed and localized".
 
-Two behaviours are worth knowing. If the install came from an earlier version, `doctor` reports the drift, so you can run `init` for new files or `init --update` to also refresh unedited ones. And because localization is instructed to delete `frontend.mdc` and `debugging.mdc` when they do not apply, `doctor` lists those two as `pruned` rather than missing and does not fail.
-
-`init` runs this same health check automatically after installing, so you always see the placeholder count and the next step without a separate command.
-When root manifests expose recognizable tooling, it also prints a concise set of
-detected project signals to ground the localization step.
+When the installed version differs from the CLI, `doctor` reports the drift.
+Review `init --dry-run` before adding missing files.
 
 ## What Cursor loads automatically vs. what you paste
 
@@ -262,13 +187,12 @@ This separation is intentional: standards are always on; workflows are on-demand
 ## Typical workflow
 
 ```
-localize-cursor-os.md   (once after install)
+prompts/localize-cursor-os.md   (once after install)
        ↓
-plan-feature.md   →   implement-change.md   →   verify-work.md   →   review-pr.md
+prompts/plan-feature.md → prompts/implement-change.md
+       ↓
+prompts/verify-work.md → prompts/review-pr.md
 ```
-
-For an evidence-first setup, run `npx cursor-os detect --format json` immediately
-before `prompts/localize-cursor-os.md`.
 
 See the [prompts guide](template/prompts/README.md) (installs as `prompts/README.md`) for when to use each prompt.
 
@@ -282,22 +206,51 @@ See the [prompts guide](template/prompts/README.md) (installs as `prompts/README
 
 Custom instruction sets or system-prompt files (sometimes called "behavioral guideline packs") tell Cursor how to behave generically. Cursor OS does something different: it tells Cursor about *this* project specifically. The two are complementary. Cursor OS files live in the repo, travel with the code, and get updated as the project evolves.
 
-## Installing from a checkout
+## Preview from a checkout
 
-If you prefer not to use npm, clone the repo and run the installer script directly — it behaves identically:
+The following commands use the source on `main`. Clone Cursor OS separately
+from the project you want to inspect. Run the commands below from that
+project's root.
 
 ```bash
 git clone https://github.com/KingEmma7/cursor-os.git ~/cursor-os
-cd your-project
-node ~/cursor-os/scripts/init.mjs init
+node ~/cursor-os/scripts/init.mjs detect --format json
+node ~/cursor-os/scripts/init.mjs init --dry-run
 ```
 
-Maintainers: before tagging a release, run through [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md).
+Detection reads root manifests and configuration files. It reports its
+evidence and warnings without writing to the project. See
+[why detection stays read-only](https://github.com/KingEmma7/cursor-os/blob/main/docs/decision-log.md#L5-L24)
+for the alternatives and tradeoffs.
+
+### Managed updates in the preview
+
+```bash
+node ~/cursor-os/scripts/init.mjs init
+node ~/cursor-os/scripts/init.mjs doctor
+node ~/cursor-os/scripts/init.mjs init --update --dry-run
+```
+
+Review the plan before running `init --update` without `--dry-run`. The
+installer records a digest for each template file it writes in
+`.cursor/.cursor-os-manifest.json`. Only files whose contents still match
+that record can be refreshed. A pre-existing `AGENTS.md` stays unmanaged,
+even if identical to the template. Files installed before the manifest was
+introduced also stay unmanaged. Review those changes manually.
+
+The [upgrade tests](scripts/upgrade-smoke-test.mjs) exercise pre-existing
+files, custom edits, intentionally pruned rules and damaged manifests.
+
+Maintainers can use the [release checklist](RELEASE_CHECKLIST.md) to verify
+the package before publishing.
 
 ## CLI reference
 
+Run `npx cursor-os --help` for the published commands. The checkout supports
+the following options.
+
 ```
-npx cursor-os <command> [target] [options]
+node ~/cursor-os/scripts/init.mjs <command> [target] [options]
 
 Commands:
   init      Install Cursor OS into the target directory
@@ -306,16 +259,16 @@ Commands:
 
 Options:
   -n, --dry-run     Preview changes without writing anything (init only)
-  -u, --update      Refresh kit files you never edited to the current version (init only)
+  -u, --update      Refresh only managed files whose contents still match (init only)
   -t, --target DIR  Use DIR as the target directory
       --format TYPE Output text or json (detect only; default: text)
   -v, --version     Print version and exit
   -h, --help        Show this help
 ```
 
-A command is required. Bare invocation (`npx cursor-os` with no arguments) prints help and never writes files.
+Running the CLI without a command prints help and writes nothing.
 
-The target directory must already exist, or be creatable as a single new level under an existing parent; a mistyped multi-level `--target` is rejected rather than created. For a target directory named `init`, `doctor`, or `detect`, or one whose name starts with `-`, use the intended command with `--target <dir>`.
+The target directory must already exist, or be creatable as a single new level under an existing parent; a mistyped multi-level `--target` is rejected rather than created. Use `--target ./init` for a directory named like a command or `--target ./-example` for one starting with a dash.
 
 Requires Node.js 20 or newer.
 
@@ -325,14 +278,18 @@ non-fatal warnings for malformed manifests or competing lockfiles.
 
 ## Programmatic API
 
-```js
-import { detect, doctor, install } from "cursor-os";
+The npm release exports `install` and `doctor`. Both accept a target directory.
 
-const profile = detect({ target: process.cwd() });
+```js
+import { doctor, install } from "cursor-os";
+
+const target = process.cwd();
+const plan = install({ target, dryRun: true });
+const health = doctor({ target });
 ```
 
-All three APIs are dependency-free. `detect` and `doctor` are read-only; `install`
-preserves the no-overwrite contract.
+The checkout also exports the read-only `detect({ target })` function from
+`scripts/init.mjs`.
 
 ## What gets installed
 
